@@ -1,2 +1,8 @@
 ﻿resources/www.gstatic.com/resource/translate_http/
 resources/kroqyrpzfahwcasyaotm.supabase.co/
+
+# App build output and local settings
+node_modules/
+dist/
+.env
+.env.local
