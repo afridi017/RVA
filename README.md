@@ -11,7 +11,8 @@ design, layout, or content was redesigned.
 | `resources/ekawahyu-portofolio.vercel.app/` | The captured site, served as-is. `index.html` + `assets/` (JS/CSS chunks) + `uploads/` + root images. |
 | `api/comment.js` | Serverless endpoint `POST /api/comment` — guestbook inserts into **your** Supabase `portfolio_comments` table. |
 | `server.js` | Zero-dependency local server (static files + SPA fallback + `/api/comment`). |
-| `scripts/verify.js` | Build/test step: verifies every referenced asset exists and every chunk parses (`npm run build`). |
+| `scripts/verify.js` | Test step: verifies every referenced asset exists and every chunk parses (`npm test`). |
+| `scripts/build.js` | Build step: runs verification, then materializes `dist/` from the captured site root for Vercel (`npm run build`). `dist/` is gitignored build output. |
 | `supabase/schema.sql` | One-time SQL for your own Supabase project (tables, RLS, storage buckets, realtime). |
 | `.env.example` | Required server environment variables. |
 | `vercel.json` | Vercel routing: static rewrites under `resources/...` + SPA fallback. |

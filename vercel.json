@@ -1,14 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/assets/:path*", "destination": "/resources/ekawahyu-portofolio.vercel.app/assets/:path*" },
-    { "source": "/uploads/:path*", "destination": "/resources/ekawahyu-portofolio.vercel.app/uploads/:path*" },
-    { "source": "/:file(.*\\.(?:jpg|jpeg|png|webp|svg|ico))", "destination": "/resources/ekawahyu-portofolio.vercel.app/:file" },
-    { "source": "/((?!api/).*)", "destination": "/resources/ekawahyu-portofolio.vercel.app/index.html" }
+    { "source": "/((?!api/|assets/|uploads/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
-      "source": "/resources/ekawahyu-portofolio.vercel.app/assets/(.*)",
+      "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]

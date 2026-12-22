@@ -5,7 +5,7 @@
   "description": "Restored captured portfolio (pre-built production output) with a configurable server-side comment endpoint. The captured bundles in resources/ are served as-is; there is no bundler build step.",
   "scripts": {
     "start": "node server.js",
-    "build": "node scripts/verify.js",
+    "build": "node scripts/build.js",
     "test": "node scripts/verify.js"
   },
   "engines": {
