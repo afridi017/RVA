@@ -1,2 +1,7 @@
 ﻿resources/www.gstatic.com/resource/translate_http/
 resources/kroqyrpzfahwcasyaotm.supabase.co/
+
+# local environment (never commit secrets)
+.env
+.env.local
+.env.*.local
