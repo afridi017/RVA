@@ -10,6 +10,11 @@ name: Restore missing production chunks
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/57d53890-rva
+    paths:
+      - .github/workflows/restore-chunks.yml
 
 permissions:
   contents: write
