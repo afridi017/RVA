@@ -13,7 +13,7 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
 const REPO_ROOT = path.join(__dirname, '..');
-const SITE_ROOT = path.join(REPO_ROOT, 'resources', 'ekawahyu-portofolio.vercel.app');
+const SITE_ROOT = path.join(REPO_ROOT, 'site');
 const ASSETS_DIR = path.join(SITE_ROOT, 'assets');
 
 let failures = 0;

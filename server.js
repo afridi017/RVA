@@ -3,9 +3,8 @@
 /**
  * Minimal local/production server for the restored captured site.
  *
- * - Serves the captured production output in
- *   resources/ekawahyu-portofolio.vercel.app/ as the document root
- *   (files are read as-is; the capture is never modified).
+ * - Serves the captured production output in site/ as the document
+ *   root (files are served as-is; captured assets are never modified).
  * - Routes POST /api/comment to api/comment.js.
  * - SPA fallback: extensionless routes (e.g. /project/:slug, /login,
  *   /dashboard/*, unknown paths) serve index.html so the captured
@@ -19,7 +18,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SITE_ROOT = path.join(__dirname, 'resources', 'ekawahyu-portofolio.vercel.app');
+const SITE_ROOT = path.join(__dirname, 'site');
 const commentHandler = require('./api/comment');
 
 // Minimal .env / .env.local loader for local runs (existing process env wins).

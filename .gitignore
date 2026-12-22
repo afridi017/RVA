@@ -1,5 +1,6 @@
-﻿resources/www.gstatic.com/resource/translate_http/
-resources/kroqyrpzfahwcasyaotm.supabase.co/
+# archived third-party capture resources (reference only, never deployed)
+archive/third-party-capture/www.gstatic.com/resource/translate_http/
+archive/**/kroqyrpzfahwcasyaotm.supabase.co/
 
 # local environment (never commit secrets)
 .env
