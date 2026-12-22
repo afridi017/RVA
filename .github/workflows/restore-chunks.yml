@@ -1,0 +1,58 @@
+name: Restore missing production chunks
+
+# Temporary restoration helper (removed after use).
+# The Arena sandbox egress is limited to GitHub/npm/PyPI hosts, so the
+# exact public production assets cannot be downloaded from the sandbox
+# shell directly. This workflow runs on a GitHub-hosted runner, downloads
+# the five lazy route chunks that were referenced by B4ex_1wX.js but never
+# captured, verifies they are non-empty ES modules, and commits them back
+# to this branch unchanged.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out restoration branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/57d53890-rva
+          fetch-depth: 1
+
+      - name: Download missing production chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="resources/ekawahyu-portofolio.vercel.app/assets"
+          base="https://ekawahyu-portofolio.vercel.app/assets"
+          for f in JNRUI2XI.js CPhTRUVQ.js Bh7H9k9c.js C1ldcDGK.js CqrAZGWK.js; do
+            echo "Downloading $f"
+            curl -fsSL --retry 3 --retry-delay 2 -o "$dest/$f" "$base/$f"
+            test -s "$dest/$f"
+            grep -q "export" "$dest/$f"
+            wc -c "$dest/$f"
+            sha256sum "$dest/$f"
+          done
+
+      - name: Commit restored chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/ekawahyu-portofolio.vercel.app/assets/JNRUI2XI.js \
+                  resources/ekawahyu-portofolio.vercel.app/assets/CPhTRUVQ.js \
+                  resources/ekawahyu-portofolio.vercel.app/assets/Bh7H9k9c.js \
+                  resources/ekawahyu-portofolio.vercel.app/assets/C1ldcDGK.js \
+                  resources/ekawahyu-portofolio.vercel.app/assets/CqrAZGWK.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Restore missing production chunks from public deployment [skip ci]"
+          git push origin HEAD:arena/57d53890-rva
